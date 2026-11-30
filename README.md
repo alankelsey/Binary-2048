@@ -45,6 +45,15 @@ Published at `https://alankelsey.github.io/Binary-2048/play/` by `.github/workfl
 server imports and `fetch` under `free/src`, and `scripts/check-free-bundle.sh` fails CI if the bundle contains
 secret names or `/api/` calls.
 
+Compare play performance with the hosted app (load time, bytes, keypress-to-paint, API calls per move):
+
+```bash
+node scripts/play-benchmark.mjs --url https://alankelsey.github.io/Binary-2048/play/ --label free --profile phone
+node scripts/play-benchmark.mjs --url https://binary2048.com/ --label hosted --profile phone
+```
+
+Latest results: [docs/free-vs-hosted-play-benchmark-2026-11-29.md](docs/free-vs-hosted-play-benchmark-2026-11-29.md).
+
 ### Local LLM workflow
 
 PRs are coded with [local-llm-kit](https://github.com/alankelsey/local-llm-kit) (`ship-pr` skill). Config lives in
