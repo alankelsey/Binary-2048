@@ -16,6 +16,9 @@
     "typegen": "NEXT_DIST_DIR=${NEXT_DIST_DIR:-.next} next typegen",
     "typecheck": "npm run typegen && tsc --noEmit",
     "start": "NEXT_DIST_DIR=${NEXT_DIST_DIR:-.next} next start",
+    "free:dev": "vite --config free/vite.config.ts",
+    "free:build": "vite build --config free/vite.config.ts",
+    "free:preview": "vite preview --config free/vite.config.ts",
     "test:unit": "jest --runInBand",
     "test:unit:concise": "jest --runInBand --reporters=./scripts/concise-jest-reporter.cjs --",
     "verify": "npm run test:unit && npm run build",
@@ -126,12 +129,14 @@
     "@types/node": "22.13.10",
     "@types/react": "19.0.10",
     "@types/react-dom": "19.0.4",
+    "@vitejs/plugin-react": "^4.7.0",
     "cspell": "8.19.4",
     "esbuild": "^0.25.12",
     "eslint": "8.57.1",
     "eslint-config-next": "15.5.12",
     "jest": "29.7.0",
     "ts-jest": "29.2.5",
-    "typescript": "5.8.2"
+    "typescript": "5.8.2",
+    "vite": "^6.4.6"
   }
 }
