@@ -43,6 +43,12 @@ jobs:
       - name: Unit tests
         run: npm run test:unit:concise
 
+      - name: Free edition boundary and build
+        run: |
+          npx eslint free --ext .ts,.tsx --quiet
+          npm run free:build
+          bash scripts/check-free-bundle.sh dist/free
+
       - name: Research dataset release guard
         run: npm run research:release:audit
 

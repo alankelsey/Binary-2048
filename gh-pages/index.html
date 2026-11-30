@@ -68,6 +68,16 @@
         text-decoration: none;
         font-weight: 700;
       }
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .cta.primary {
+        background: var(--tile0);
+        border-color: var(--tile0);
+        color: #10203a;
+      }
       .cta:hover {
         filter: brightness(1.1);
       }
@@ -153,14 +163,17 @@
           <div class="sub">Bot-first binary puzzle with zero annihilators and wildcard multipliers.</div>
           <div class="pitch">Made mostly for bots by mostly bots.</div>
         </div>
-        <a class="cta" href="https://binary2048.com" target="_blank" rel="noreferrer">Open Full App</a>
+        <div class="cta-row">
+          <a class="cta primary" href="./play/">Play Free</a>
+          <a class="cta" href="https://binary2048.com" target="_blank" rel="noreferrer">Open Full App</a>
+        </div>
       </header>
       <section class="demo" aria-label="Binary 2048 animated demo">
         <div id="demo-grid" class="demo-grid"></div>
         <div class="controls">
           <span class="chip">Animated Demo</span>
           <span class="chip">Non-playable</span>
-          <span class="chip">Tap Open Full App to play</span>
+          <span class="chip">Play Free: no sign-in, saves in your browser</span>
         </div>
       </section>
       <p class="foot">This demo loops automatically to preview gameplay flow.</p>

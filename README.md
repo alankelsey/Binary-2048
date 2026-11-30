@@ -41,6 +41,10 @@ npm run free:build    # outputs dist/free
 npm run free:preview  # serve the build
 ```
 
+Published at `https://alankelsey.github.io/Binary-2048/play/` by `.github/workflows/github-pages.yml`. ESLint blocks
+server imports and `fetch` under `free/src`, and `scripts/check-free-bundle.sh` fails CI if the bundle contains
+secret names or `/api/` calls.
+
 ### Local LLM workflow
 
 PRs are coded with [local-llm-kit](https://github.com/alankelsey/local-llm-kit) (`ship-pr` skill). Config lives in

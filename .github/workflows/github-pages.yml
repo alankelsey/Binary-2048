@@ -5,6 +5,13 @@ on:
     branches: ["main"]
     paths:
       - "gh-pages/**"
+      - "free/**"
+      - "lib/binary2048/**"
+      - "app/game-board.tsx"
+      - "app/game-overlays.tsx"
+      - "app/globals.css"
+      - "scripts/check-free-bundle.sh"
+      - "package-lock.json"
       - ".github/workflows/github-pages.yml"
   workflow_dispatch:
 
@@ -26,12 +33,28 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Build free edition
+        run: npm run free:build
+      - name: Assemble site (intro at /, free game at /play/)
+        run: |
+          mkdir -p _site/play
+          cp -r gh-pages/. _site/
+          cp -r dist/free/. _site/play/
+      - name: Check bundle has no secrets or API calls
+        run: bash scripts/check-free-bundle.sh _site
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: gh-pages
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
