@@ -1,0 +1,17 @@
+{
+  "label": "free",
+  "url": "https://alankelsey.github.io/Binary-2048/play/",
+  "profile": "desktop",
+  "loadMs": 186,
+  "loadKB": 77.5,
+  "moves": 100,
+  "inputToPaint": {
+    "p50": 0.4,
+    "p95": 1,
+    "max": 4.2,
+    "mean": 0.6
+  },
+  "apiRequests": 0,
+  "apiP50Ms": 0,
+  "noOps": 3
+}

@@ -1,0 +1,17 @@
+{
+  "label": "hosted",
+  "url": "https://binary2048.com/",
+  "profile": "phone",
+  "loadMs": 2030,
+  "loadKB": 169.3,
+  "moves": 100,
+  "inputToPaint": {
+    "p50": 2.7,
+    "p95": 14.4,
+    "max": 16.8,
+    "mean": 4.6
+  },
+  "apiRequests": 100,
+  "apiP50Ms": 177.2,
+  "noOps": 0
+}
