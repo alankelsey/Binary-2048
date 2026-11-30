@@ -2,5 +2,19 @@
   "extends": ["next/core-web-vitals", "next/typescript"],
   "rules": {
     "@next/next/no-html-link-for-pages": "off"
-  }
+  },
+  "overrides": [
+    {
+      "files": ["free/src/**/*.ts", "free/src/**/*.tsx"],
+      "rules": {
+        "no-restricted-imports": ["error", {
+          "patterns": [
+            { "group": ["next", "next/*", "next-auth", "next-auth/*", "mongodb", "@aws-sdk/*", "node:*"], "message": "The free edition is a static browser build." },
+            { "group": ["@/lib/binary2048/sessions", "@/lib/binary2048/session-store", "@/lib/binary2048/*mongo*", "@/lib/binary2048/auth-*", "@/lib/binary2048/*-auth", "@/auth", "@/app/api/*"], "message": "Server-only module; use session-core, local-game or local-save." }
+          ]
+        }],
+        "no-restricted-globals": ["error", { "name": "fetch", "message": "The free edition makes no network calls." }]
+      }
+    }
+  ]
 }
