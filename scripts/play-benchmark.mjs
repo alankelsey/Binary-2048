@@ -48,8 +48,7 @@ let movePhaseActive = false;
 async function main() {
   const browser = await chromium.launch();
   try {
-    // binary2048.com serves guests the free app unless this header asks for the original one.
-    const context = await browser.newContext({ ...contextOptions, extraHTTPHeaders: { "x-binary2048-full-app": "1" } });
+    const context = await browser.newContext(contextOptions);
 
     // Suppress tutorial on every navigation
     await context.addInitScript(() => {

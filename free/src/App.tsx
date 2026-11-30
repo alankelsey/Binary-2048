@@ -193,7 +193,7 @@ export function App() {
         </div>
         {error ? <p className="free-error" role="alert">{error}</p> : null}
       </div>
-      <p className="free-footer"><a href={process.env.FREE_SIGNIN_URL}>Sign in</a> for ranked play, leaderboards and replays</p>
+      <p className="free-footer">Ranked play, leaderboards and replays → <a href="https://binary2048.com">binary2048.com</a></p>
     </main>
   );
 }
