@@ -1,5 +1,5 @@
 // Manages binary2048 game sessions including creation, persistence, recovery, and undo logic
-import { applyMove, buildExport, createGame, runScenario } from "@/lib/binary2048/engine";
+import { applyMove, createGame, runScenario } from "@/lib/binary2048/engine";
 import { canContinueAfterWin } from "@/lib/binary2048/continue-policy";
 import { createRecoverySignature, verifyRecoverySignature } from "@/lib/binary2048/recovery-signature";
 import {
@@ -32,33 +32,18 @@ import {
   NUMBERS_ONLY_RULESET_ID
 } from "@/lib/binary2048/numbers-only";
 
-const UNDO_MODES = {
-  normal: { pWildcard: 0.1, undoLimit: 2 },
-  ltfg: { pWildcard: 0.2, undoLimit: 1 },
-  death: { pWildcard: 0.04, undoLimit: 0 }
-} as const;
+import {
+  applySessionMove,
+  applySessionUndo,
+  buildSessionExport,
+  createSessionState,
+  getUndoMeta,
+  inferUndoLimit,
+  replaySessionSteps,
+  SESSION_SCHEMA_VERSION
+} from "@/lib/binary2048/session-core";
 
-export const SESSION_SCHEMA_VERSION = 2 as const;
-
-function inferUndoLimit(config: Partial<GameConfig> | GameConfig | undefined): number {
-  const wildcard = config?.spawn?.pWildcard;
-  if (typeof wildcard !== "number") return UNDO_MODES.normal.undoLimit;
-  const modes = Object.values(UNDO_MODES);
-  const best = modes.reduce((prev, cur) => {
-    const prevDelta = Math.abs(prev.pWildcard - wildcard);
-    const curDelta = Math.abs(cur.pWildcard - wildcard);
-    return curDelta < prevDelta ? cur : prev;
-  });
-  return best.undoLimit;
-}
-
-export function getUndoMeta(session: Pick<GameSession, "undoLimit" | "undoUsed">) {
-  return {
-    limit: session.undoLimit,
-    used: session.undoUsed,
-    remaining: Math.max(0, session.undoLimit - session.undoUsed)
-  };
-}
+export { getUndoMeta, materializeSessionSteps, SESSION_SCHEMA_VERSION } from "@/lib/binary2048/session-core";
 
 type CreateSessionOptions = {
   sessionClass?: "ranked" | "unranked";
@@ -163,23 +148,6 @@ function assertSupportedStoredSession(stored: StoredSession) {
   }
 }
 
-function replaySessionSteps(initialState: GameState, directions: Dir[]) {
-  let current = copy(initialState);
-  const fullSteps: StepRecord[] = [];
-  for (const dir of directions) {
-    const before = copy(current);
-    const move = applyMove(current, dir);
-    const after = copy(move.state);
-    fullSteps.push({ turn: after.turn, dir, moved: move.moved, before, after, events: copy(move.events) });
-    current = move.state;
-  }
-  return { current, fullSteps };
-}
-
-export function materializeSessionSteps(session: Pick<GameSession, "initialState" | "steps">): StepRecord[] {
-  return replaySessionSteps(session.initialState, session.steps.map((step) => step.dir)).fullSteps;
-}
-
 function normalizeStoredSession(raw: GameSession): GameSession {
   const stored = raw as unknown as StoredSession;
   assertSupportedStoredSession(stored);
@@ -268,30 +236,18 @@ async function deleteStoredSession(id: string) {
 }
 
 export async function createSession(config?: Partial<GameConfig>, initialGrid?: Cell[][], options?: CreateSessionOptions) {
-  const created = createGame(config, initialGrid);
+  const session = createSessionState(config, initialGrid, {
+    sessionClass: options?.sessionClass ?? "unranked",
+    boardOrigin: options?.boardOrigin ?? "canonical",
+    gameMode: options?.gameMode,
+    modeRulesetId: options?.modeRulesetId
+  });
   if (options?.gameMode === NUMBERS_ONLY_MODE) {
     assertNumbersOnlyIdentity(options.modeRulesetId);
-    assertNumbersOnlyConfig(created.state.config);
-    assertNumbersOnlyGrid(created.state.grid);
+    assertNumbersOnlyConfig(session.initialState.config);
+    assertNumbersOnlyGrid(session.initialState.grid);
   }
-  const session: GameSession = {
-    sessionVersion: SESSION_SCHEMA_VERSION,
-    initialState: created.state,
-    current: created.state,
-    steps: [],
-    undoStates: [],
-    undoLimit: inferUndoLimit(created.state.config),
-    undoUsed: 0,
-    undoEvents: [],
-    integrity: {
-      sessionClass: options?.sessionClass ?? "unranked",
-      source: "created",
-      boardOrigin: options?.boardOrigin ?? "canonical",
-      gameMode: options?.gameMode,
-      modeRulesetId: options?.modeRulesetId
-    }
-  };
-  (await writeStoredSession(created.state.id, session));
+  (await writeStoredSession(session.initialState.id, session));
   return session;
 }
 
@@ -416,28 +372,9 @@ export async function moveSession(id: string, dir: Dir, expected?: GameSession |
   const session = expected === undefined ? (await getSession(id, { recorder })) : expected;
   if (!session) return null;
 
-  const before = copy(session.current);
   const engineStartedAt = nowMs();
-  const move = applyMove(before, dir);
+  const { lastStep: step } = applySessionMove(session, dir);
   recordElapsed(recorder, "engine_move", engineStartedAt);
-  const step = {
-    turn: move.state.turn,
-    dir,
-    moved: move.moved,
-    before,
-    after: move.state,
-    events: move.events
-  };
-
-  session.steps.push({ turn: step.turn, dir: step.dir, moved: step.moved });
-  const undoCapacity = Math.max(0, session.undoLimit - session.undoUsed);
-  if (undoCapacity > 0) {
-    session.undoStates.push(before);
-    if (session.undoStates.length > undoCapacity) {
-      session.undoStates.splice(0, session.undoStates.length - undoCapacity);
-    }
-  }
-  session.current = move.state;
   const persistenceStartedAt = nowMs();
   try {
     (await writeStoredSession(id, session));
@@ -453,17 +390,8 @@ export async function undoSession(id: string, expected?: GameSession) {
   if (session.steps.length === 0) return { session, error: null };
   if (session.undoUsed >= session.undoLimit) return { session, error: "LIMIT_REACHED" as const };
 
-  const step = session.steps.pop();
-  if (!step) return { session, error: null };
-  const undoState = session.undoStates.pop();
-  if (!undoState) throw new Error("Session undo state is unavailable");
-  session.current = undoState;
-  session.undoUsed += 1;
-  session.undoEvents.push({
-    i: session.undoEvents.length,
-    undoneTurn: step.turn,
-    usedAfter: session.undoUsed
-  });
+  const result = applySessionUndo(session);
+  if (result.error) return { session, error: result.error };
   (await writeStoredSession(id, session));
   return { session, error: null };
 }
@@ -471,20 +399,7 @@ export async function undoSession(id: string, expected?: GameSession) {
 export async function exportSession(id: string) {
   const session = (await getSession(id));
   if (!session) return null;
-  const steps = materializeSessionSteps(session);
-  return buildExport(
-    session.current.config,
-    session.initialState,
-    steps,
-    session.current,
-    session.integrity,
-    {
-      limit: session.undoLimit,
-      used: session.undoUsed,
-      remaining: Math.max(0, session.undoLimit - session.undoUsed),
-      events: session.undoEvents
-    }
-  );
+  return buildSessionExport(session);
 }
 
 export async function exportRecoverySnapshot(
