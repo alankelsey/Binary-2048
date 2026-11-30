@@ -10,20 +10,28 @@ export function hasSessionCookie(req: NextRequest): boolean {
   );
 }
 
-export function middleware(req: NextRequest): NextResponse {
+export async function serveFreeApp(req: NextRequest): Promise<NextResponse> {
+  try {
+    const res = await fetch(new URL(FREE_APP_PATH, req.url), { cache: "no-store" });
+    if (res.ok) {
+      return new NextResponse(await res.text(), {
+        headers: { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store" },
+      });
+    }
+  } catch {
+    // fall through to redirect
+  }
+  return NextResponse.redirect(new URL(FREE_APP_PATH, req.url));
+}
+
+export async function middleware(req: NextRequest): Promise<NextResponse> {
   const pathname = new URL(req.url).pathname;
 
   if (pathname === "/play" || pathname === "/play/") {
-    return NextResponse.rewrite(new URL(FREE_APP_PATH, req.url));
+    return NextResponse.redirect(new URL(FREE_APP_PATH, req.url));
   }
 
-  let res: NextResponse;
-  if (hasSessionCookie(req) || req.headers.get(FULL_APP_HEADER) === "1") {
-    res = NextResponse.next();
-  } else {
-    res = NextResponse.rewrite(new URL(FREE_APP_PATH, req.url));
-  }
-
+  const res = hasSessionCookie(req) || req.headers.get(FULL_APP_HEADER) === "1" ? NextResponse.next() : await serveFreeApp(req);
   res.headers.set("Cache-Control", "private, no-store");
   return res;
 }
