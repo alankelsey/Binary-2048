@@ -6,7 +6,9 @@ export default defineConfig({
   retries: 1,
   use: {
     baseURL: process.env.PROD_BASE ?? "https://www.binary2048.com",
-    headless: true
+    headless: true,
+    // Guests get the free app at /; these suites test the original app.
+    extraHTTPHeaders: { "x-binary2048-full-app": "1" }
   },
   reporter: [["list"]]
 });
