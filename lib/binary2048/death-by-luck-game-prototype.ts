@@ -1,3 +1,4 @@
+// Manages state, moves, undo, and replay for the Death by Luck 2048 variant
 import { previewDeathByLuckMove } from "@/lib/binary2048/death-by-luck-engine-prototype";
 import {
   DEATH_BY_LUCK_RULESET_ID,

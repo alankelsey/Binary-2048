@@ -1,3 +1,4 @@
+// Reconstructs the game state at a specific step from a replay
 import type { GameExport, GameState } from "@/lib/binary2048/types";
 
 export type ReplayData = Pick<GameExport, "initial" | "steps" | "final">;

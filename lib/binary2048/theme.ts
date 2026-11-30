@@ -1,3 +1,4 @@
+// Defines theme options, tile styles, color presets, and text contrast helpers for the game
 export const THEMES = {
   classic: { label: "Original" },
   midnight: { label: "Deep Midnight" },

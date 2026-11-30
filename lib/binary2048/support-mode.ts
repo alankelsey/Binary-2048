@@ -1,3 +1,4 @@
+// Manages a 30 minute support mode toggle persisted in browser storage
 export const SUPPORT_MODE_STORAGE_KEY = "binary2048.supportMode.v1";
 export const SUPPORT_MODE_TTL_MS = 30 * 60 * 1000;
 

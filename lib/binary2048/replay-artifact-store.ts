@@ -1,3 +1,4 @@
+// Stores and retrieves gzip-compressed game replays in S3 or inline
 import { createHash } from "node:crypto";
 import { gunzipSync, gzipSync } from "node:zlib";
 import type { CompactReplayPayload } from "@/lib/binary2048/replay-format";

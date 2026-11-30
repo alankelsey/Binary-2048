@@ -1,3 +1,4 @@
+// Computes which 2048 toolbar buttons should be disabled based on game state
 type ToolbarActionStateInput = {
   replay: boolean;
   gameId: string;

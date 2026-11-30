@@ -1,3 +1,4 @@
+// Tracks marketing events and generates referral codes for the Binary 2048 game
 export type MarketingEventType =
   | "share_click"
   | "copy_share"

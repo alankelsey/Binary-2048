@@ -1,3 +1,4 @@
+// Tracks touch swipes and maps keyboard keys to 2048 game directions
 import type { Dir } from "@/lib/binary2048/types";
 
 export type SwipeTouchPoint = {

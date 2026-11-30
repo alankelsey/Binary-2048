@@ -1,3 +1,4 @@
+// Resolves and previews tile merges for the Death by Luck 2048 variant
 import { parseDeathByLuckDefinition, type DeathByLuckDefinition } from "@/lib/binary2048/death-by-luck-prototype";
 import type { Cell, Dir, Tile } from "@/lib/binary2048/types";
 

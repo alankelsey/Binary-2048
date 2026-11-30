@@ -1,3 +1,4 @@
+// Defines types and helpers for building and exporting binary2048 tournament scenario sets
 import { isScenarioBuilderState } from "@/lib/binary2048/scenario-draft";
 import type { ScenarioBuilderState } from "@/lib/binary2048/scenario-builder";
 import type { Cell } from "@/lib/binary2048/types";

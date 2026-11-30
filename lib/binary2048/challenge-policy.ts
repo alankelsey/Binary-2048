@@ -1,3 +1,4 @@
+// Evaluates risk-based challenge requirements and validates tokens to gate access
 import type { UserTier } from "@/lib/binary2048/security-policy";
 
 export type ChallengeMode = "off" | "log" | "enforce";

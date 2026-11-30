@@ -1,3 +1,4 @@
+// Defines the Death by Luck mode for Binary 2048 with validation and game creation
 import { createGame } from "@/lib/binary2048/engine";
 import type { Cell, GameConfig, GameState } from "@/lib/binary2048/types";
 

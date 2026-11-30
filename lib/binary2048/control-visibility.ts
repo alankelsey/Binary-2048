@@ -1,3 +1,4 @@
+// Determines which UI controls to show based on game state and policy
 import type { UIPolicy } from "@/lib/binary2048/ui-policy";
 
 export type ControlVisibilityInput = {

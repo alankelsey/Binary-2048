@@ -1,3 +1,4 @@
+// Coalesces rapid updates into a single write
 export type ResumeWriteJob<T> = {
   revision: number;
   value: T;

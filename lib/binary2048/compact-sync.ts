@@ -1,3 +1,4 @@
+// Decides when to issue compact sync checkpoints every 25 turns or at terminal states
 export const COMPACT_SYNC_VERSION = "turn-hash-checkpoint-v1";
 export const COMPACT_CHECKPOINT_INTERVAL = 25;
 

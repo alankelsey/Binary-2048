@@ -1,3 +1,4 @@
+// Converts 2048 game replay data into numeric feature vectors for machine learning
 type DatasetReplayHeader = {
   size?: number;
 };

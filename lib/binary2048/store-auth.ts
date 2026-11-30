@@ -1,3 +1,4 @@
+// Extracts subscriber ID, tier, and entitlements from verified auth claims
 import { createHash } from "crypto";
 import { isAdminRequest } from "@/lib/binary2048/admin-auth";
 import { getVerifiedAuthClaims } from "@/lib/binary2048/auth-context";

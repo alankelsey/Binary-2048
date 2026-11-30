@@ -1,3 +1,4 @@
+// Builds unranked practice requests and manages scenario markers
 import { isScenarioBuilderState } from "@/lib/binary2048/scenario-draft";
 import type { ScenarioBuilderState } from "@/lib/binary2048/scenario-builder";
 

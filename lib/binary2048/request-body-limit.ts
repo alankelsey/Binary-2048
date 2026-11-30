@@ -1,3 +1,4 @@
+// Checks request body size against a limit and parses JSON
 export class RequestBodyTooLargeError extends Error {
   constructor(message = "Request body too large") {
     super(message);

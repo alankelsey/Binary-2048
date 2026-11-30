@@ -1,3 +1,4 @@
+// Reads and writes shared ops state to MongoDB when the env flag is set
 import { sharedMongoDb } from "@/lib/binary2048/shared-mongo";
 
 export const sharedOpsEnabled = () => process.env.BINARY2048_OPS_STORE === "mongo";

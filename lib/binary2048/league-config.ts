@@ -1,3 +1,4 @@
+// Manages production and sandbox league settings with ruleset, seed pool, and move limits
 import { sharedOpsEnabled, readOpsValue, writeOpsValue } from "@/lib/binary2048/ops-shared";
 export type LeagueConfig = {
   rulesetId: string;

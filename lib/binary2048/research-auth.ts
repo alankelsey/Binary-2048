@@ -1,3 +1,4 @@
+// Checks admin, subject, and API key credentials to authorize research scope access
 import { createHash } from "crypto";
 import { getAdminAuthority } from "@/lib/binary2048/admin-auth";
 import { getVerifiedAuthClaims } from "@/lib/binary2048/auth-context";

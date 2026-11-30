@@ -1,3 +1,4 @@
+// CRUD operations for per-user scenario drafts in MongoDB
 import type { Collection } from "mongodb";
 import { sharedMongoDb } from "@/lib/binary2048/shared-mongo";
 import { createScenarioDraft, type ScenarioDraft } from "@/lib/binary2048/scenario-draft";

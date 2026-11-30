@@ -1,3 +1,4 @@
+// Controls tile lock availability and adjusts spawn probabilities based on user tier and session type
 import type { GameConfig } from "@/lib/binary2048/types";
 import type { UserTier } from "@/lib/binary2048/security-policy";
 

@@ -1,3 +1,4 @@
+// Builds a pre-filled GitHub issue URL with bug report details
 type BuildIssueReportUrlInput = {
   origin: string;
   pathname: string;

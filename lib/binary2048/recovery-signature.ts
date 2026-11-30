@@ -1,3 +1,4 @@
+// Creates and verifies HMAC-SHA256 signatures for 2048 session recovery snapshots
 import { createHmac, timingSafeEqual } from "crypto";
 import type { SessionRecoverySnapshot } from "@/lib/binary2048/types";
 

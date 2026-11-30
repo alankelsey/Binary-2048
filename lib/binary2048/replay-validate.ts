@@ -1,3 +1,4 @@
+// Verifies binary2048 replay signatures, engine versions, and deterministic reruns
 import { runReplay } from "@/lib/binary2048/replay-run";
 import { toCompactReplayPayload } from "@/lib/binary2048/replay-format";
 import { verifyReplaySignature } from "@/lib/binary2048/replay-signature";

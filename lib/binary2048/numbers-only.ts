@@ -1,3 +1,4 @@
+// Creates and validates a numbers-only game config for the binary2048 engine
 import { DEFAULT_CONFIG } from "@/lib/binary2048/engine";
 import type { Cell, GameConfig } from "@/lib/binary2048/types";
 

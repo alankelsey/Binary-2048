@@ -1,3 +1,4 @@
+// Builds a canonical run record from a game export
 import { exportToCompactReplay } from "@/lib/binary2048/replay-format";
 import type { CanonicalRunRecord } from "@/lib/binary2048/run-store";
 import type { GameExport, SessionIntegrity } from "@/lib/binary2048/types";

@@ -1,3 +1,4 @@
+// Defines the Binary 2048 scenario file format with validation and serialization helpers
 import { isScenarioBuilderState } from "@/lib/binary2048/scenario-draft";
 import type { ScenarioBuilderState } from "@/lib/binary2048/scenario-builder";
 

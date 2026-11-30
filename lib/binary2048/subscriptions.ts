@@ -1,3 +1,4 @@
+// Manages in-memory user subscriptions for app updates, player actions, and leaderboard events
 export type SubscriptionTopic = "app_updates" | "player_actions" | "leaderboard_actions";
 export type SubscriptionTransport = "email" | "webhook" | "inapp";
 

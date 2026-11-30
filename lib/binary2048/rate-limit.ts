@@ -1,3 +1,4 @@
+// Enforces API rate limits by tracking request counts per user tier using in-memory or MongoDB stores
 import { createHash } from "crypto";
 import { getVerifiedAuthClaims } from "@/lib/binary2048/auth-context";
 import { resolveBotApiKey } from "@/lib/binary2048/bot-api-key";

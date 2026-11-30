@@ -1,3 +1,4 @@
+// Encodes and decodes signed, optionally compressed base64url replay codes
 import { toCompactReplayPayload, type CompactReplayPayload } from "@/lib/binary2048/replay-format";
 import { createHmac, timingSafeEqual } from "crypto";
 import { deflateRawSync, inflateRawSync } from "zlib";

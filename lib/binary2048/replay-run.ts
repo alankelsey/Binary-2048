@@ -1,3 +1,4 @@
+// Replays a binary2048 game by converting a compact payload into a batch simulation
 import { simulateBatch, type SimulateBatchRequest, type SimulateBatchResult } from "@/lib/binary2048/simulate";
 import { toCompactReplayPayload } from "@/lib/binary2048/replay-format";
 

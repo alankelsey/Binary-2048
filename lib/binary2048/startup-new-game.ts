@@ -1,3 +1,4 @@
+// Decides whether to start, queue, or ignore a new game based on current state
 export type NewGameStartAction = "start" | "queue" | "ignore";
 
 export function getNewGameStartAction(input: {

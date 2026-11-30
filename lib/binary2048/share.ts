@@ -1,3 +1,4 @@
+// Builds share text, tracking URLs, and social media links for Binary 2048
 export function buildShareText(score: number, highScore: number, moves: number): string {
   return `I scored ${score} in Binary 2048 (high ${highScore}, moves ${moves}). Can you beat it?`;
 }

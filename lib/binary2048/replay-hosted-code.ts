@@ -1,3 +1,4 @@
+// Creates and verifies signed short-lived codes for sharing 2048 game replays
 import type { CompactReplayPayload } from "@/lib/binary2048/replay-format";
 import { toCompactReplayPayload } from "@/lib/binary2048/replay-format";
 import { getRunStore, type CanonicalRunRecord } from "@/lib/binary2048/run-store";

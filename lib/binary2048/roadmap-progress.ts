@@ -1,3 +1,4 @@
+// Counts completed checkboxes in markdown to calculate roadmap progress
 export type RoadmapProgress = {
   total: number;
   done: number;

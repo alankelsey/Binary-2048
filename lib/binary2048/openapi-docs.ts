@@ -1,3 +1,4 @@
+// Transforms the OpenAPI spec into a structured list of API docs
 import { OPENAPI_SPEC } from "@/lib/binary2048/openapi";
 
 export type HttpMethod = "get" | "post" | "put" | "patch" | "delete";

@@ -1,3 +1,4 @@
+// Fixed-size diagnostic ring buffer with privacy redaction and retention filtering
 export type DiagnosticLevel = "info" | "warn" | "error";
 
 export type DiagnosticEntry = {

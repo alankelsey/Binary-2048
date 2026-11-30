@@ -1,3 +1,4 @@
+// Stores and ranks binary2048 game scores in memory or MongoDB
 import { stateHash } from "@/lib/binary2048/ai";
 import type { GameSession } from "@/lib/binary2048/types";
 import { MongoClient, type Collection, type Filter } from "mongodb";

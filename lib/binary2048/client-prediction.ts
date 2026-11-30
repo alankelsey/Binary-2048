@@ -1,3 +1,4 @@
+// Client-side move prediction and reconciliation for a 2048 game
 import {
   BROWSER_ENGINE_PROTOCOL_VERSION,
   BROWSER_ENGINE_RULESET_ID,

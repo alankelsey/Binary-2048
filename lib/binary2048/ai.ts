@@ -1,3 +1,4 @@
+// Encodes 2048 game states and computes legal move candidates for AI
 import { applyMove } from "@/lib/binary2048/engine";
 import { parseAction, toActionCode, type ActionCode } from "@/lib/binary2048/action";
 import type { Cell, Dir, GameState } from "@/lib/binary2048/types";

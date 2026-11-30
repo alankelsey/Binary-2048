@@ -1,3 +1,4 @@
+// Derives a user's entitlement list by adding lock ranked access for paid tiers
 import { LOCK_RANKED_ENTITLEMENT } from "@/lib/binary2048/lock-economy";
 import type { UserTier } from "@/lib/binary2048/security-policy";
 

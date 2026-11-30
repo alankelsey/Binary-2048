@@ -1,0 +1,6 @@
+{
+  "extraKnownMarketplaces": {
+    "local-llm-kit": { "source": { "source": "github", "repo": "alankelsey/local-llm-kit" } }
+  },
+  "enabledPlugins": { "local-llm-kit@local-llm-kit": true }
+}

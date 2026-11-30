@@ -1,3 +1,4 @@
+// Formatting helpers for binary2048 leaderboard display
 import type { LeaderboardEntry } from "@/lib/binary2048/leaderboard";
 
 // Pure, JSX-free presentation helpers for the leaderboard tables. Split out

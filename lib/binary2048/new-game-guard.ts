@@ -1,3 +1,4 @@
+// Decides if starting a new 2048 game needs a confirmation step
 type NewGameGuardInput = {
   replay: boolean;
   gameId: string;

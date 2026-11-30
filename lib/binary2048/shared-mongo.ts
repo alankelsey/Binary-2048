@@ -1,3 +1,4 @@
+// Returns a shared, pooled MongoDB client and database handle
 import { MongoClient } from "mongodb";
 
 const state = globalThis as typeof globalThis & { __binary2048_shared_mongo?: Promise<MongoClient> };

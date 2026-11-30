@@ -1,3 +1,4 @@
+// Resolves sandbox mode and enforces API key and rate limits for league submissions
 type SubmissionFlags = {
   namespace?: "production" | "sandbox";
   isSandbox?: boolean;

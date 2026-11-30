@@ -1,3 +1,4 @@
+// Merges partial UI control overrides into a base policy
 import type { UIControl, UIPolicy } from "@/lib/binary2048/ui-policy";
 
 export type UIControlOverrides = Partial<Record<UIControl, boolean>>;

@@ -1,3 +1,4 @@
+// Runs an async inference with timeout and error fallbacks
 export type InferenceOutcome<T> = {
   value: T;
   fallbackUsed: boolean;

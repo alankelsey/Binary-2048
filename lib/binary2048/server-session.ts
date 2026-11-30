@@ -1,3 +1,4 @@
+// Wraps NextAuth server session lookups with optional and required variants
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/auth";
 

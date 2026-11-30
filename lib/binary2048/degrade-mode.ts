@@ -1,3 +1,4 @@
+// Checks env flags to decide if heavy routes like simulate or bots_tournament should be disabled
 type HeavyRoute = "simulate" | "bots_tournament";
 
 type DegradeState = {

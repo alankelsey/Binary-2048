@@ -1,3 +1,4 @@
+// Browser adapter that validates protocol and isolates state before running a 2048 move
 import { applyMove } from "./engine";
 import type { Dir, GameEvent, GameState } from "./types";
 

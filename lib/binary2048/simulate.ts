@@ -1,3 +1,4 @@
+// Runs a batch of 2048 moves and returns the final state score and step summaries
 import { applyMove, createGame, DEFAULT_CONFIG } from "@/lib/binary2048/engine";
 import { parseAction, toActionCode, type ActionCode, type AnyAction } from "@/lib/binary2048/action";
 import { actionMask, flattenEncodedState, legalActionCodes, stateHash, encodeState } from "@/lib/binary2048/ai";

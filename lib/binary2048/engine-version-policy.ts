@@ -1,3 +1,4 @@
+// Checks if a replay engine version matches the expected version based on exact, minor, or off pin modes
 export type EnginePinMode = "exact" | "minor" | "off";
 
 function parseSemver(version: string): { major: number; minor: number; patch: number } | null {

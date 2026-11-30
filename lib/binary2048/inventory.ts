@@ -1,3 +1,4 @@
+// Manages in-memory virtual item balances and transaction ledgers for subscribers
 import { usesSharedInventory, readSharedInventory, readSharedLedger, changeSharedInventory, deleteSharedInventory, type InventoryChange } from "@/lib/binary2048/inventory-mongo";
 export type StoreSku = "undo_charge" | "wild_boost_pack" | "lock_breaker";
 

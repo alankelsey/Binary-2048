@@ -1,3 +1,4 @@
+// Creates and verifies HMAC-signed tokens for user tier and entitlements
 import { createHmac, timingSafeEqual } from "crypto";
 import { resolveUserTier, type UserTier } from "@/lib/binary2048/security-policy";
 

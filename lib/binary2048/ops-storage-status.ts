@@ -1,3 +1,4 @@
+// Reads env vars to report passive storage modes and scopes for binary2048
 type StoreMode = {
   mode: string;
   scope: "shared" | "runtime" | "external";

@@ -1,3 +1,4 @@
+// Formats diagnostic entries into readable lines with sequence, time, level, event, and details
 import { diagnosticValue, type DiagnosticEntry } from "@/lib/binary2048/diagnostics";
 
 export function formatDiagnosticEntries(entries: DiagnosticEntry[]): string {

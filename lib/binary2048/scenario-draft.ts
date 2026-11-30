@@ -1,3 +1,4 @@
+// Manages local storage and validation for binary2048 scenario drafts
 import type { ScenarioBuilderState } from "@/lib/binary2048/scenario-builder";
 import type { Cell, GameConfig } from "@/lib/binary2048/types";
 

@@ -1,3 +1,4 @@
+// Verifies signed ad reward claims and grants inventory with fraud checks
 import { createHmac, timingSafeEqual } from "crypto";
 import { grantInventory, type StoreSku } from "@/lib/binary2048/inventory";
 import type { UserTier } from "@/lib/binary2048/security-policy";

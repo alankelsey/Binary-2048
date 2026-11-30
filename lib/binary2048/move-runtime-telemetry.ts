@@ -1,3 +1,4 @@
+// Tracks event loop, memory, GC, and move concurrency for the binary2048 runtime
 import { randomBytes } from "node:crypto";
 import { monitorEventLoopDelay, performance, PerformanceObserver, type IntervalHistogram } from "node:perf_hooks";
 
