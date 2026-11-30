@@ -29,6 +29,18 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+### Free edition (static, no API)
+
+`free/` is a Vite build of the game that runs entirely in the browser: no sign-in, no server calls, saves in
+`localStorage`, JSON export/import. It shares the engine (`lib/binary2048/session-core.ts`, `local-game.ts`,
+`local-save.ts`) and board (`app/game-board.tsx`) with the hosted app.
+
+```bash
+npm run free:dev      # http://localhost:5173
+npm run free:build    # outputs dist/free
+npm run free:preview  # serve the build
+```
+
 ### Local LLM workflow
 
 PRs are coded with [local-llm-kit](https://github.com/alankelsey/local-llm-kit) (`ship-pr` skill). Config lives in

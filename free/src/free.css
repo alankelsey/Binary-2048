@@ -1,0 +1,7 @@
+.free-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.free-controls label { display: inline-flex; gap: 6px; align-items: center; }
+.free-error { color: #ff9b8f; margin: 8px 0 0; }
+.free-footer { margin: 18px 0 8px; text-align: center; color: var(--meta-text); }
+.free-footer a { color: var(--accent); }
+.free-file-input { display: none; }
+.free-controls select { background: var(--button-bg); color: var(--button-text); border: 1px solid var(--button-border); border-radius: 8px; padding: 6px 8px; font: inherit; }
