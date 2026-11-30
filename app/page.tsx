@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type TouchEvent } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
 import { computeCellEffects, type CellEffect, type MoveEvent } from "@/lib/binary2048/cell-effects";
 import {
   beginSwipeGesture,
@@ -107,12 +107,13 @@ import {
   recordRageTap
 } from "@/lib/binary2048/ux-audit";
 import { GameOverOverlay, NewGameOverlay, WinOverlay } from "@/app/game-overlays";
+import { GameBoard, type BoardColorMode } from "@/app/game-board";
 import AdvancedHelpLoader from "@/app/advanced-help-loader";
 import { applyUiPolicyOverrides, type UIControlOverrides } from "@/lib/binary2048/ui-policy-override";
 import type { UIControl } from "@/lib/binary2048/ui-policy";
 import { createReferralCode, type MarketingEventType } from "@/lib/binary2048/marketing";
 import { parsePracticeScenarioMarker, PRACTICE_SCENARIO_STORAGE_KEY } from "@/lib/binary2048/scenario-practice";
-import type { Cell, Dir, GameExport, GameState, SessionRecoverySnapshot } from "@/lib/binary2048/types";
+import type { Dir, GameExport, GameState, SessionRecoverySnapshot } from "@/lib/binary2048/types";
 import {
   discardMovePerformanceTrace,
   dropMovePerformanceTrace,
@@ -130,7 +131,7 @@ import {
 } from "@/lib/binary2048/move-performance";
 
 type SpawnMode = "normal" | "ltfg" | "death";
-type ColorMode = "default" | "cb-protanopia" | "cb-deuteranopia" | "cb-tritanopia";
+type ColorMode = BoardColorMode;
 type GameMode = "classic" | "bitstorm" | "numbers-only";
 
 type UndoMeta = { limit: number; used: number; remaining: number };
@@ -1299,45 +1300,6 @@ export default function Home() {
     }, 460);
   }
 
-  function label(cell: Cell): string {
-    if (!cell) return "";
-    if (cell.t === "z") return "0";
-    if (cell.t === "w") return "";
-    if (cell.t === "i") return "";
-    return String(cell.v);
-  }
-
-  function cellTypeClass(cell: Cell): string {
-    if (!cell) return "cell-empty";
-    if (cell.t === "w") return "tile-wild";
-    if (cell.t === "z") return "tile-zero";
-    if (cell.t === "i") return "tile-lock";
-    return "tile-number";
-  }
-
-  function numberTileStyle(cell: Cell): CSSProperties | undefined {
-    if (!cell || cell.t !== "n") return undefined;
-    const exp = Math.max(0, Math.log2(Math.max(1, cell.v)));
-    const t = Math.min(1, exp / 11);
-    const ramps: Record<ColorMode, { from: number; to: number; sat: number }> = {
-      default: { from: 210, to: 4, sat: 72 },
-      "cb-protanopia": { from: 198, to: 38, sat: 74 },
-      "cb-deuteranopia": { from: 235, to: 314, sat: 70 },
-      "cb-tritanopia": { from: 178, to: 24, sat: 76 }
-    };
-    const ramp = ramps[colorMode];
-    const hue = Math.round(ramp.from + (ramp.to - ramp.from) * t);
-    const lightTop = Math.round(30 + 22 * t);
-    const lightBottom = Math.round(22 + 15 * t);
-    return {
-      color: "#f8fbff",
-      background: `linear-gradient(180deg, hsl(${hue} ${ramp.sat}% ${lightTop}%), hsl(${hue} ${Math.min(
-        84,
-        ramp.sat + 2
-      )}% ${lightBottom}%))`,
-      borderColor: `hsl(${Math.max(0, hue - 8)} 80% ${Math.min(70, lightTop + 14)}%)`
-    };
-  }
 
   function modeFromWildcardRate(pWildcard: number): SpawnMode {
     const modes: SpawnMode[] = ["normal", "ltfg", "death"];
@@ -2426,56 +2388,18 @@ export default function Home() {
           </p>
         ) : null}
         <div className={`board-shell ${acknowledgedState?.over ? "game-over" : ""} ${winPending ? "game-won" : ""}`}>
-          <div
-            className="board"
-            style={{ gridTemplateColumns: `repeat(${viewState?.width ?? 4}, minmax(0, 1fr))` }}
+          <GameBoard
+            grid={viewState?.grid}
+            width={viewState?.width ?? 4}
+            colorMode={colorMode}
+            cellEffects={cellEffects}
+            ariaLabel={tutorial ? "Binary 2048 tutorial board" : "Binary 2048 game board"}
+            isFocusCell={(r, c) => Boolean(tutorial && TUTORIAL_LESSONS[tutorial.lessonIndex].focusCells.some(([row, col]) => row === r && col === c))}
             onTouchStart={onBoardTouchStart}
             onTouchMove={onBoardTouchMove}
             onTouchEnd={onBoardTouchEnd}
             onTouchCancel={onBoardTouchCancel}
-            role="grid"
-            aria-label={tutorial ? "Binary 2048 tutorial board" : "Binary 2048 game board"}
-          >
-            {(viewState?.grid ?? Array.from({ length: 4 }, () => Array.from({ length: 4 }, () => null))).map((row, r) =>
-              row.map((cell, c) => {
-                const effect = cellEffects[`${r}-${c}`];
-                const effectClass = effect ? `fx-${effect}` : "";
-                const tutorialFocus = Boolean(
-                  tutorial && TUTORIAL_LESSONS[tutorial.lessonIndex].focusCells.some(([row, col]) => row === r && col === c)
-                );
-                const tileLabel = cell
-                  ? cell.t === "n"
-                    ? `number ${cell.v}`
-                    : cell.t === "z"
-                      ? "zero"
-                      : cell.t === "i"
-                        ? "lock zero"
-                      : "wildcard"
-                  : "empty";
-                return (
-                  <div
-                    key={`${r}-${c}`}
-                    className={`cell ${cell ? "filled" : "empty"} ${cellTypeClass(cell)} ${effectClass} ${tutorialFocus ? "tutorial-focus-cell" : ""}`}
-                    style={numberTileStyle(cell)}
-                    role="gridcell"
-                    aria-label={`row ${r + 1} column ${c + 1} ${tileLabel}`}
-                  >
-                    {cell?.t === "w" ? (
-                      <span className="wild-icon" aria-label="wildcard tile">
-                        ✦<small>2×</small>
-                      </span>
-                    ) : cell?.t === "i" ? (
-                      <span className="lock-icon" aria-label="lock zero tile">
-                        ⛓<small>Lock</small>
-                      </span>
-                    ) : (
-                      label(cell)
-                    )}
-                  </div>
-                );
-              })
-            )}
-          </div>
+          />
           {tutorial?.phase === "coach" ? (
             <div className="newgame-overlay tutorial-coach" role="dialog" aria-modal="true" aria-labelledby="tutorial-coach-title" aria-describedby="tutorial-coach-copy">
               <div className="tutorial-progress">Lesson {tutorial.lessonIndex + 1} of {TUTORIAL_LESSONS.length}</div>

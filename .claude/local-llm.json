@@ -6,7 +6,7 @@
   "codemap": { "roots": ["lib/binary2048", "free/src"], "extensions": [".ts", ".tsx"], "exclude": [".test.", ".d.ts"] },
   "aliases": { "@/": "" },
   "checks": {
-    "lint": "npx next lint --quiet",
+    "lint": "npx eslint app lib --quiet --ext .ts,.tsx",
     "typecheck": "npx tsc --noEmit -p tsconfig.json",
     "test": "npx jest --runInBand"
   },
