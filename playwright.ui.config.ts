@@ -18,9 +18,7 @@ export default defineConfig({
   retries: 0,
   use: {
     baseURL,
-    headless: true,
-    // Guests get the free app at /; these suites test the original app.
-    extraHTTPHeaders: { "x-binary2048-full-app": "1" }
+    headless: true
   },
   reporter: [["list"]]
 });

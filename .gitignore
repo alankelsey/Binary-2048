@@ -4,7 +4,6 @@
 .next-build
 node_modules
 dist
-public/play
 out
 coverage
 test-results/
