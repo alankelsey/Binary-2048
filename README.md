@@ -41,7 +41,12 @@ npm run free:build    # outputs dist/free
 npm run free:preview  # serve the build
 ```
 
-Published at `https://alankelsey.github.io/Binary-2048/play/` by `.github/workflows/github-pages.yml`. ESLint blocks
+**Default for guests:** `middleware.ts` serves the free app at `https://binary2048.com/` (and `/play`) to anyone
+without a sign-in session; signed-in users get the original app until they sign out. `npm run build` builds it into
+`public/play` first (`npm run free:build:site`). Its footer links to sign-in. Tests and tools that need the original app
+as a guest send the header `x-binary2048-full-app: 1` (the Playwright UI/prod configs and the benchmark do).
+
+Also published at `https://alankelsey.github.io/Binary-2048/play/` by `.github/workflows/github-pages.yml`. ESLint blocks
 server imports and `fetch` under `free/src`, and `scripts/check-free-bundle.sh` fails CI if the bundle contains
 secret names or `/api/` calls.
 
