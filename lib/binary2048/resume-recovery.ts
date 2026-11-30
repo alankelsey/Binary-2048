@@ -1,3 +1,4 @@
+// Saves and loads Binary2048 game state snapshots to localStorage for session recovery
 import type { GameExport, SessionRecoverySnapshot } from "@/lib/binary2048/types";
 import {
   COMPACT_RECOVERY_VERSION,

@@ -1,3 +1,4 @@
+// Tracks move input latency and drop reasons for the 2048 game
 export type MoveInputSource = "keyboard" | "touch" | "control" | "recovery";
 
 export type MovePerformancePhase =

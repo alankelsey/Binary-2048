@@ -1,3 +1,4 @@
+// Experimental 2048 variant with anchored locks that block movement and vanish after two collisions
 import type { Cell, Dir, Tile } from "@/lib/binary2048/types";
 
 export type AnchoredLockMove = {

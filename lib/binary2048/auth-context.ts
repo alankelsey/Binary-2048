@@ -1,3 +1,4 @@
+// Verifies user auth claims from Bearer tokens or signed headers
 import { createHmac, timingSafeEqual } from "crypto";
 import { verifyAuthBridgeToken, type AuthBridgeClaims } from "@/lib/binary2048/auth-bridge";
 import { resolveUserTier, type UserTier } from "@/lib/binary2048/security-policy";

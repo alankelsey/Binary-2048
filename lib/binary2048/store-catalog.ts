@@ -1,3 +1,4 @@
+// Defines and retrieves active in-game item bundles with prices and granted inventory
 import type { StoreSku } from "@/lib/binary2048/inventory";
 
 export type StorePacketGrant = {

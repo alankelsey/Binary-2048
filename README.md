@@ -29,6 +29,12 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+### Local LLM workflow
+
+PRs are coded with [local-llm-kit](https://github.com/alankelsey/local-llm-kit) (`ship-pr` skill). Config lives in
+`.claude/local-llm.json`, model-facing conventions in `AGENTS.md`. Every `lib/binary2048` source file starts with a
+one-line header comment; CI checks this with the kit's `codemap.py --check`.
+
 ## Required auth env
 
 `AUTH_SECRET` must be set for production-mode runs (`npm run build` smoke + `npm run start`) and Amplify SSR.

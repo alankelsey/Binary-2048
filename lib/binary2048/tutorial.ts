@@ -1,3 +1,4 @@
+// Guided lessons teaching binary2048 moves and special tile mechanics
 import { applyMove, createGame } from "@/lib/binary2048/engine";
 import type { Cell, Dir, GameConfig, GameEvent, GameState } from "@/lib/binary2048/types";
 

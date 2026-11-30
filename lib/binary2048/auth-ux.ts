@@ -1,3 +1,4 @@
+// Returns user-facing status messages for ranked, paid, and data actions based on auth state
 import type { AuthUiState } from "@/lib/binary2048/auth-ui";
 
 export type AuthUxMessages = {

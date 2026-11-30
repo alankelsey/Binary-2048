@@ -1,3 +1,4 @@
+// Builds a normalized auth UI state from a session object
 export type AuthUiState = {
   authenticated: boolean;
   displayName: string;

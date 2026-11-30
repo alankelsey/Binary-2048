@@ -1,3 +1,4 @@
+// Cross-browser helpers to check, enter, and exit fullscreen mode
 type FullscreenCapableElement = HTMLElement & {
   requestFullscreen?: () => Promise<void>;
   webkitRequestFullscreen?: () => Promise<void>;

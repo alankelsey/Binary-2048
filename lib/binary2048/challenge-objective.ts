@@ -1,3 +1,4 @@
+// Exhaustively searches all move sequences up to a horizon to find optimal actions
 import { parseAction, type ActionCode } from "@/lib/binary2048/action";
 import { ACTION_SPACE } from "@/lib/binary2048/ai";
 import { applyMove, createGame } from "@/lib/binary2048/engine";

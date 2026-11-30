@@ -1,3 +1,4 @@
+// Validates and executes a store packet purchase by granting inventory to a subscriber
 import { grantInventoryPacket, type LedgerReason } from "@/lib/binary2048/inventory";
 import { getStorePacket } from "@/lib/binary2048/store-catalog";
 

@@ -1,3 +1,4 @@
+// Persists and retrieves 2048 game run records with replay data via memory or MongoDB
 import type { CompactReplayPayload } from "@/lib/binary2048/replay-format";
 import { getReplayArtifactStore, type ReplayArtifactRef } from "@/lib/binary2048/replay-artifact-store";
 import type { SessionIntegrity } from "@/lib/binary2048/types";

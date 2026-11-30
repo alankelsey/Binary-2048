@@ -1,3 +1,4 @@
+// Defines the Workbench Proof cosmetic theme manifest for the Binary 2048 game
 import type { CosmeticThemeManifest } from "@/lib/binary2048/cosmetic-theme-manifest";
 
 export const WORKBENCH_PROOF_THEME: CosmeticThemeManifest = {

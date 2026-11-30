@@ -1,3 +1,4 @@
+// Manages asynchronous same-seed binary 2048 matches where players submit moves for deterministic comparison
 import { createGame, DEFAULT_CONFIG } from "@/lib/binary2048/engine";
 import { simulateBatch } from "@/lib/binary2048/simulate";
 import { parseAction } from "@/lib/binary2048/action";

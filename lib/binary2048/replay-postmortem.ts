@@ -1,3 +1,4 @@
+// Replays a 2048 game and ranks the top moves by opportunity cost
 import { parseAction, toActionCode } from "@/lib/binary2048/action";
 import { applyMove, runScenario } from "@/lib/binary2048/engine";
 import { toCompactReplayPayload } from "@/lib/binary2048/replay-format";

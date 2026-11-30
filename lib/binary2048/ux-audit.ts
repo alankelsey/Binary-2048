@@ -1,3 +1,4 @@
+// Tracks repeated key presses to detect rage taps and normalizes audit labels
 export type RageTapState = {
   key: string | null;
   count: number;

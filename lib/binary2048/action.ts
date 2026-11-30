@@ -1,3 +1,4 @@
+// Converts and validates directional inputs between full words and single letters
 import type { Dir } from "@/lib/binary2048/types";
 
 export type ActionCode = "L" | "R" | "U" | "D";

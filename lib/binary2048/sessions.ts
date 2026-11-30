@@ -1,3 +1,4 @@
+// Manages binary2048 game sessions including creation, persistence, recovery, and undo logic
 import { applyMove, buildExport, createGame, runScenario } from "@/lib/binary2048/engine";
 import { canContinueAfterWin } from "@/lib/binary2048/continue-policy";
 import { createRecoverySignature, verifyRecoverySignature } from "@/lib/binary2048/recovery-signature";

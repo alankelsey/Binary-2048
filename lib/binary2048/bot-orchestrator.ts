@@ -1,3 +1,4 @@
+// Runs a tournament of four 2048 bot strategies across seeded games and ranks them
 import { parseAction, toActionCode, type ActionCode } from "@/lib/binary2048/action";
 import { actionCandidates, actionMask, encodeState, flattenEncodedState, legalActionCodes, stateHash } from "@/lib/binary2048/ai";
 import { applyMove, createGame, DEFAULT_CONFIG } from "@/lib/binary2048/engine";

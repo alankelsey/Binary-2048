@@ -1,3 +1,4 @@
+// Verifies a bot API key by comparing its SHA-256 hash against configured values
 import { createHash, timingSafeEqual } from "crypto";
 
 export type BotApiKeyIdentity = {

@@ -1,3 +1,4 @@
+// Trains and evaluates a linear regression baseline to predict 2048 game score and max tile
 export type MlFeatureInput = {
   runId: string;
   labelScore: number;

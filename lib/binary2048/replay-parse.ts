@@ -1,3 +1,4 @@
+// Validates and parses unknown data into a typed 2048 replay structure
 import type { GameState } from "@/lib/binary2048/types";
 import type { ReplayData } from "@/lib/binary2048/replay";
 

@@ -1,3 +1,4 @@
+// Defines types and functions to validate and convert game exports into a compact replay format
 import type { AnyAction } from "@/lib/binary2048/action";
 import type { Cell, GameConfig, GameExport } from "@/lib/binary2048/types";
 

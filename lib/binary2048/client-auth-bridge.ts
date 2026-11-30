@@ -1,3 +1,4 @@
+// Caches and refreshes a bridge auth token to build Bearer headers
 type BridgeTokenResponse = {
   token?: unknown;
   exp?: unknown;

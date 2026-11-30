@@ -1,3 +1,4 @@
+// Provides in-memory and MongoDB backends for storing game sessions with optimistic concurrency control
 import type { Collection } from "mongodb";
 import { sharedMongoDb } from "@/lib/binary2048/shared-mongo";
 import type { GameSession } from "@/lib/binary2048/types";

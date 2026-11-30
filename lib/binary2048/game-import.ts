@@ -1,3 +1,4 @@
+// Validates and converts a Binary2048 game export into a compact session recovery snapshot
 import type { Dir, GameExport, SessionRecoverySnapshot } from "@/lib/binary2048/types";
 
 function isObject(value: unknown): value is Record<string, unknown> {

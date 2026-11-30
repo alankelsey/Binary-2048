@@ -1,3 +1,4 @@
+// Computes ARPU, conversion, retention, and churn rates from raw monetization window data
 export type MonetizationWindow = {
   activeUsers: number;
   adRevenueUsd: number;

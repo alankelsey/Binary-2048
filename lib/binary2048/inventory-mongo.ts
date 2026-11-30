@@ -1,3 +1,4 @@
+// MongoDB-backed inventory ledger with transactional updates and idempotent payment receipts
 import { createHash, randomUUID } from "crypto";
 import { sharedMongoClient, sharedMongoDb } from "@/lib/binary2048/shared-mongo";
 import type { InventoryRecord, InventoryLedgerEntry, LedgerReason, StoreSku } from "@/lib/binary2048/inventory";

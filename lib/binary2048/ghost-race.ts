@@ -1,3 +1,4 @@
+// Generates a seeded 2048 bot challenge and validates player replays against the ghost score
 import { parseAction, toActionCode, type ActionCode } from "@/lib/binary2048/action";
 import { legalActionCodes } from "@/lib/binary2048/ai";
 import { applyMove, createGame, DEFAULT_CONFIG, runScenario } from "@/lib/binary2048/engine";

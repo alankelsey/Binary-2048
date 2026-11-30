@@ -1,3 +1,4 @@
+// Loads and validates a curated 2048 challenge corpus with exhaustive optimal action sequences
 import corpusJson from "@/data/model-benchmark/challenge-corpus.v1.json";
 import { parseAction, type ActionCode } from "@/lib/binary2048/action";
 import { legalActionCodes } from "@/lib/binary2048/ai";

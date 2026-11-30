@@ -1,3 +1,4 @@
+// Determines which 2048 UI controls to show based on environment variables
 export type UIControl = "difficulty" | "color" | "mode" | "import" | "export";
 
 export type UIPolicy = {

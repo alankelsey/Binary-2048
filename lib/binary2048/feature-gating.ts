@@ -1,3 +1,4 @@
+// Maps user tiers to allowed subscription topics and filters topic lists by access
 import type { SubscriptionTopic } from "@/lib/binary2048/subscriptions";
 import type { UserTier } from "@/lib/binary2048/security-policy";
 

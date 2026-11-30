@@ -1,3 +1,4 @@
+// Limits concurrent training jobs with a bounded queue and timeout
 export class TrainingQueueFullError extends Error {
   constructor(message = "Training queue is full") {
     super(message);

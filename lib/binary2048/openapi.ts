@@ -1,3 +1,4 @@
+// Defines the OpenAPI 3.1 spec for the Binary-2048 API including auth, jobs, and ops
 import { STATE_HASH_VERSION } from "@/lib/binary2048/state-identity";
 import { COMPACT_SYNC_VERSION } from "@/lib/binary2048/compact-sync";
 import { COMPACT_RECOVERY_VERSION } from "@/lib/binary2048/compact-recovery";

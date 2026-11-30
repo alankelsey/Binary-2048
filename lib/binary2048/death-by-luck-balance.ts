@@ -1,3 +1,4 @@
+// Runs balance experiments to tune wildcard rates and multipliers for the Death by Luck game mode
 import { previewDeathByLuckMove } from "@/lib/binary2048/death-by-luck-engine-prototype";
 import {
   createDeathByLuckGame,

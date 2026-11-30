@@ -1,3 +1,4 @@
+// Limits concurrent tournament runs with a bounded queue and timeout
 export class TournamentQueueFullError extends Error {
   constructor(message = "Tournament queue is full") {
     super(message);

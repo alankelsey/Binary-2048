@@ -1,3 +1,4 @@
+// Type definitions for a 2048 variant with wildcards, locks, and replay
 export type NumberTile = { t: "n"; v: number };
 export type ZeroTile = { t: "z" };
 export type WildcardTile = { t: "w"; m: number };

@@ -1,3 +1,4 @@
+// Retries a session move with offline waits and 404 recovery
 export type MoveAttempt<TPayload> = {
   ok: boolean;
   status: number;

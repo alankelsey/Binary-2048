@@ -1,3 +1,4 @@
+// Creates and verifies HMAC-SHA256 signatures for binary2048 replay payloads
 import { createHmac, timingSafeEqual } from "crypto";
 import { toCompactReplayPayload, type CompactReplayPayload, validateReplayHeader } from "@/lib/binary2048/replay-format";
 import type { Cell, GameConfig } from "@/lib/binary2048/types";

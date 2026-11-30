@@ -1,3 +1,4 @@
+// Implements a 2048 game variant with anchored locks, scoring, spawning, and undo
 import {
   advanceAnchoredLockLifecycle,
   createAnchoredLockPrototypeState,

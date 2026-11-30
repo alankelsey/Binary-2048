@@ -1,3 +1,4 @@
+// Defines cost cap error and move and seed limits for binary2048
 export class EndpointCostCapError extends Error {
   readonly code = "cost_cap_exceeded";
   readonly field: string;

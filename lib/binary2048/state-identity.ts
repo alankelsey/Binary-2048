@@ -1,3 +1,4 @@
+// Canonicalizes and hashes 2048 game state for identity checks
 import type { Cell, GameState } from "./types";
 
 export const STATE_HASH_VERSION = "fnv1a32-game-state-v2" as const;

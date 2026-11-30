@@ -1,3 +1,4 @@
+// Defines types and validators for compact 2048 session recovery checkpoints
 import { COMPACT_CHECKPOINT_INTERVAL } from "@/lib/binary2048/compact-sync";
 import type { Dir, SessionRecoverySnapshot } from "@/lib/binary2048/types";
 

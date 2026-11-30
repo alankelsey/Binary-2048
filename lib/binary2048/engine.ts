@@ -1,3 +1,4 @@
+// Core engine for a 2048 variant with seeded RNG, wildcards, and zero-annihilation
 import type {
   Cell,
   Coord,

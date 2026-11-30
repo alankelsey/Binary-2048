@@ -1,3 +1,4 @@
+// Clamps and parses user input to a valid replay step index
 export function clampReplayStep(step: number, total: number): number {
   const safeTotal = Math.max(0, Math.floor(total));
   const safeStep = Math.floor(Number.isFinite(step) ? step : 0);

@@ -1,3 +1,4 @@
+// Builds a SHA-256 hash chain to verify the integrity of a 2048 game replay
 import { createHash } from "crypto";
 import type { Cell, GameExport, GameState, StepRecord, Tile } from "@/lib/binary2048/types";
 

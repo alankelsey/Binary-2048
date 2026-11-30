@@ -1,3 +1,4 @@
+// Generates a daily seeded Bitstorm challenge and manages player score submissions
 import { parseAction } from "@/lib/binary2048/action";
 import { DEFAULT_CONFIG, generateBitstormInitialGrid, runScenario } from "@/lib/binary2048/engine";
 import { toCompactReplayPayload } from "@/lib/binary2048/replay-format";

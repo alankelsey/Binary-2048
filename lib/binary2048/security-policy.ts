@@ -1,3 +1,4 @@
+// Defines tier-based rate limit policies with env overrides
 export type UserTier = "guest" | "authed" | "paid";
 
 export type TierContext = {

@@ -1,0 +1,15 @@
+{
+  "language": "TypeScript (Next.js 15 app router, React, Jest)",
+  "conventions": "AGENTS.md",
+  "conventions_for": [".ts", ".tsx"],
+  "conventions_skip": ["Workflow"],
+  "codemap": { "roots": ["lib/binary2048", "free/src"], "extensions": [".ts", ".tsx"], "exclude": [".test.", ".d.ts"] },
+  "aliases": { "@/": "" },
+  "checks": {
+    "lint": "npx next lint --quiet",
+    "typecheck": "npx tsc --noEmit -p tsconfig.json",
+    "test": "npx jest --runInBand"
+  },
+  "default_checks": ["typecheck", "test"],
+  "test_check": "test"
+}

@@ -1,3 +1,4 @@
+// Defines store item types and a list of boost, impediment, and cosmetic icons
 export type ItemRarity = "common" | "rare" | "epic" | "legendary";
 export type ItemKind = "boost" | "impediment" | "cosmetic";
 

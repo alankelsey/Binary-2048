@@ -1,3 +1,4 @@
+// Registers and resolves AI model versions using in-memory or shared MongoDB storage
 import { sharedOpsEnabled } from "@/lib/binary2048/ops-shared";
 import { sharedMongoDb } from "@/lib/binary2048/shared-mongo";
 export type ModelRecord = {

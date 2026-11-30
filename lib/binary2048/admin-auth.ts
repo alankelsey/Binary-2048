@@ -1,3 +1,4 @@
+// Checks if a request is authorized as admin via a service token or subject allowlist
 import { createHash, timingSafeEqual } from "crypto";
 import { getVerifiedAuthClaims } from "@/lib/binary2048/auth-context";
 

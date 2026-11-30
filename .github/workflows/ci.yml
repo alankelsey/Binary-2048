@@ -35,6 +35,11 @@ jobs:
       - name: Generate Next.js types and type-check
         run: npm run typecheck
 
+      - name: Code-map headers
+        run: |
+          git clone --depth 1 https://github.com/alankelsey/local-llm-kit /tmp/local-llm-kit
+          python3 /tmp/local-llm-kit/server/codemap.py --check
+
       - name: Unit tests
         run: npm run test:unit:concise
 

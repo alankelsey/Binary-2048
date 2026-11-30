@@ -1,3 +1,4 @@
+// Tracks route latency, errors, and move timings for the binary2048 service
 import { sharedOpsEnabled, readOpsValue } from "@/lib/binary2048/ops-shared";
 import type { FleetTelemetry } from "../../workers/telemetry";
 import { sanitizeMoveRuntimeTelemetry, type MoveRuntimeTelemetry } from "@/lib/binary2048/move-runtime-telemetry";

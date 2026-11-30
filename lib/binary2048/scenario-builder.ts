@@ -1,3 +1,4 @@
+// Builds and validates 2048 puzzle scenarios with symmetric tile placement and undo history
 import { applyMove, DEFAULT_CONFIG } from "@/lib/binary2048/engine";
 import type { Cell, Dir, GameConfig, GameEvent, GameState } from "@/lib/binary2048/types";
 

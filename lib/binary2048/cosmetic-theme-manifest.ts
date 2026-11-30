@@ -1,3 +1,4 @@
+// Validates and resolves cosmetic theme manifests into a render plan for the 2048 game
 export const COSMETIC_MANIFEST_VERSION = 1 as const;
 export const COSMETIC_RENDERER_VERSION = 1 as const;
 

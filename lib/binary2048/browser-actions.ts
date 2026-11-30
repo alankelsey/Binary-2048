@@ -1,3 +1,4 @@
+// Copies text to clipboard using the modern API or a hidden textarea fallback
 export async function copyTextWithFallback(value: string): Promise<boolean> {
   try {
     if (navigator.clipboard?.writeText) {

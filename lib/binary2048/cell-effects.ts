@@ -1,3 +1,4 @@
+// Detects merge, spawn, and zero-bust effects by comparing grid states
 type Tile = { t: "n"; v: number } | { t: "z" } | { t: "w"; m: number } | { t: "i" };
 type Cell = Tile | null;
 

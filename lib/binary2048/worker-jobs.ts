@@ -1,3 +1,4 @@
+// Enqueues and tracks background jobs for simulations, tournaments, and training with budget limits
 import { createHash, randomBytes } from "crypto";
 import { SQSClient, SendMessageCommand } from "@aws-sdk/client-sqs";
 import type { Collection } from "mongodb";

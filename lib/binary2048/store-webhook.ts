@@ -1,3 +1,4 @@
+// Handles payment webhooks to grant binary2048 packet purchases
 import { executePacketPurchase } from "@/lib/binary2048/store-purchase";
 
 type WebhookEvent = {

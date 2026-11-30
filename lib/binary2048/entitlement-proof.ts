@@ -1,3 +1,4 @@
+// Creates and verifies HMAC-signed entitlement proofs with expiration
 import { createHmac, timingSafeEqual } from "crypto";
 
 type EntitlementProofPayload = {
