@@ -6,14 +6,15 @@ CURL_OPTS=(--connect-timeout 8 --max-time 20)
 
 echo "Running production smoke checks against: ${BASE}"
 
-HOME_HEADERS="$(curl -i -sS "${CURL_OPTS[@]}" "${BASE}/")"
+# Guests are redirected to the free app (/play/index.html); follow it.
+HOME_HEADERS="$(curl -i -sSL "${CURL_OPTS[@]}" "${BASE}/")"
 if [[ "${HOME_HEADERS}" != *"HTTP/2 200"* && "${HOME_HEADERS}" != *"HTTP/1.1 200"* ]]; then
   echo "Prod smoke failed: / did not return 200"
   echo "${HOME_HEADERS}" | sed -n "1,40p"
   exit 1
 fi
 
-HOME_BODY="$(curl -sS "${CURL_OPTS[@]}" "${BASE}/")"
+HOME_BODY="$(curl -sSL "${CURL_OPTS[@]}" "${BASE}/")"
 if [[ "${HOME_BODY}" != *"Binary 2048"* ]]; then
   echo "Prod smoke failed: expected app HTML marker not found on /"
   exit 1

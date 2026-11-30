@@ -41,8 +41,8 @@ npm run free:build    # outputs dist/free
 npm run free:preview  # serve the build
 ```
 
-**Default for guests:** `middleware.ts` serves the free app at `https://binary2048.com/` (and `/play`) to anyone
-without a sign-in session; signed-in users get the original app until they sign out. `npm run build` builds it into
+**Default for guests:** `middleware.ts` sends anyone without a sign-in session at `https://binary2048.com/` (and
+`/play`) to the free app at `/play/index.html` (on Amplify this is a redirect, since the CDN serves it); signed-in users get the original app until they sign out. `npm run build` builds it into
 `public/play` first (`npm run free:build:site`). Its footer links to sign-in. Tests and tools that need the original app
 as a guest send the header `x-binary2048-full-app: 1` (the Playwright UI/prod configs and the benchmark do).
 
